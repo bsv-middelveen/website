@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Over ons
+permalink: /over-ons/
+---
+<div class="pagina">
+  <h1>Over ons</h1>
+  <p class="inleiding">{{ site.volledigeNaam }} is een vereniging van en voor de buurt. Vrijwilligers zorgen voor de speeltuin en organiseren activiteiten voor kinderen, ouders en buurtbewoners.</p>
+
+  <h2>Bestuur</h2>
+  <ul class="mensen">
+    {% for p in bestuur %}
+      <li class="persoon">
+        {% if p.foto %}<img class="persoon__foto" src="/assets/img/{{ p.foto }}" alt="" width="160" height="160" loading="lazy">{% endif %}
+        <span class="persoon__naam">{{ p.naam }}</span>
+        <span class="persoon__rol">{{ p.rol }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2>Activiteitencommissie</h2>
+  <p>De activiteitencommissie organiseert de activiteiten uit de <a href="/agenda/">agenda</a>. Wie er in de commissie zitten, zetten we hier binnenkort neer.</p>
+
+  <h2>Contact met het bestuur</h2>
+  <p>Mail ons op <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+</div>

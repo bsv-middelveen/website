@@ -1,0 +1,26 @@
+# Algemene gegevens van de vereniging.
+# Lege velden ("") worden op de site niet getoond of krijgen een tijdelijke tekst.
+
+naam: BSV Middelveen
+volledigeNaam: Buurt- en Speeltuinvereniging Middelveen
+plaats: Zuidwolde
+gemeente: De Wolden
+
+email: bsvmiddelveen@gmail.com
+
+# Link naar de Facebook-pagina, bijvoorbeeld https://www.facebook.com/...
+facebook: ""
+
+# Adres van de speeltuin (straat en huisnummer). Leeg = alleen de kaart.
+adres: ""
+
+# Locatie van de speeltuin op de kaart
+locatie:
+  lat: 52.665940673438854
+  lon: 6.425387957641575
+
+# Betaallink voor donaties (Tikkie, Rabobank betaalverzoek of iets anders)
+doneerlink: ""
+
+# Website-adres als de site live staat op het eigen domein
+url: https://bsvmiddelveen.nl

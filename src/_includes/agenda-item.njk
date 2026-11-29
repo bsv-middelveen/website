@@ -1,0 +1,23 @@
+{#- Eén activiteit uit de agenda. Verwacht variabele "a". -#}
+<li class="activiteit" data-datum="{{ a.datum | isoDatum }}" data-titel="{{ a.titel }}" data-extra="{{ a.extra }}" data-tijd="{{ a.tijd }}">
+  {% set icoonNaam = a.icoon or "calendar" %}
+  <span class="activiteit__icoon">{% icoon icoonNaam %}</span>
+  <span class="activiteit__datum">
+    <time datetime="{{ a.datum | isoDatum }}">{{ a.datum | dagMaand }}</time>
+  </span>
+  <span class="activiteit__tekst">
+    <span class="activiteit__titel">{{ a.titel }}</span>
+    {% if a.extra %}<span class="activiteit__extra">{{ a.extra }}</span>{% endif %}
+    <span class="activiteit__meta">
+      <span class="activiteit__dag">{{ a.datum | weekdag }}{% if a.tijd %}, {{ a.tijd }}{% endif %}</span>
+      {% if a.voor == "leden" %}
+        <span class="label label--leden">Alleen voor leden</span>
+      {% else %}
+        <span class="label">Voor iedereen</span>
+      {% endif %}
+    </span>
+  </span>
+  {% if metAgendaKnop %}
+  <button class="activiteit__opslaan" type="button" hidden>{% icoon "calendar-plus" %}<span>Zet in mijn agenda</span></button>
+  {% endif %}
+</li>

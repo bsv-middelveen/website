@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Contact
+permalink: /contact/
+---
+{% set lat = site.locatie.lat %}{% set lon = site.locatie.lon %}
+<div class="pagina">
+  <h1>Contact</h1>
+
+  <div class="contact">
+    <div class="contact__tekst">
+      <h2>Mail ons</h2>
+      <p><a class="groot" href="mailto:{{ site.email }}">{% icoon "mail" %}{{ site.email }}</a></p>
+
+      <h2>Facebook</h2>
+      {% if site.facebook %}
+        <p><a href="{{ site.facebook }}" rel="noopener">Volg BSV Middelveen op Facebook</a> voor kort nieuws en foto's.</p>
+      {% else %}
+        <p class="nog-invullen">Nog in te vullen: link naar de Facebook-pagina.</p>
+      {% endif %}
+
+      <h2>De speeltuin</h2>
+      <p>{% if site.adres %}{{ site.adres }}, {% endif %}{{ site.plaats }}</p>
+      <p><a class="knop knop--rustig" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ lat }},{{ lon }}" rel="noopener">{% icoon "map-pin" %} Route plannen</a></p>
+    </div>
+
+    <figure class="kaart">
+      <iframe
+        title="Kaart met de locatie van de speeltuin"
+        src="https://www.openstreetmap.org/export/embed.html?bbox={{ lon - 0.006 }}%2C{{ lat - 0.0025 }}%2C{{ lon + 0.006 }}%2C{{ lat + 0.0025 }}&amp;layer=mapnik&amp;marker={{ lat }}%2C{{ lon }}"
+        loading="lazy"
+        referrerpolicy="no-referrer"></iframe>
+      <figcaption>Kaart: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bijdragers</a></figcaption>
+    </figure>
+  </div>
+</div>

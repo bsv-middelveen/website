@@ -1,0 +1,14 @@
+# Bestuur. Foto later toevoegen in src/assets/img/ en hier invullen als
+#   foto: bestuur-voornaam.jpg
+
+- rol: Voorzitter
+  naam: Ruben Schutte
+
+- rol: Secretaris
+  naam: Inge Otten
+
+- rol: Penningmeester
+  naam: Johannes Terpstra
+
+- rol: Bestuurslid
+  naam: Arjan Hekker

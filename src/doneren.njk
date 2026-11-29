@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Doneren
+permalink: /doneren/
+---
+<div class="pagina">
+  <h1>Doneren</h1>
+  <p class="inleiding">De speeltuin draait op contributie, giften en de inzet van vrijwilligers. Met een eenmalige donatie help je ons de speeltuin mooi en veilig te houden en activiteiten te organiseren.</p>
+
+  {% if site.doneerlink %}
+    <p><a class="knop" href="{{ site.doneerlink }}" rel="noopener">{% icoon "heart" %} Doneer via iDEAL</a></p>
+    <p class="noot">Je kiest zelf het bedrag. Je betaalt veilig via je eigen bank.</p>
+  {% else %}
+    <p class="nog-invullen">Nog in te vullen: betaallink voor donaties (bijvoorbeeld een Tikkie of Rabobank betaalverzoek).</p>
+  {% endif %}
+
+  <h2>Met dank aan</h2>
+  <p>Deze partijen steunen BSV Middelveen:</p>
+  <ul class="tekst-lijst">
+    {% for d in dank %}
+      <li>{% if d.link %}<a href="{{ d.link }}" rel="noopener">{{ d.naam }}</a>{% else %}{{ d.naam }}{% endif %}{% if d.omschrijving %} via {{ d.omschrijving }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>

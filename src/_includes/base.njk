@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl" class="geen-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.naam }}</title>
+  <meta name="description" content="{{ omschrijving or 'Buurt- en speeltuinvereniging Middelveen in Zuidwolde: activiteiten, nieuws en lid worden.' }}">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/stijl.css">
+  <script>document.documentElement.classList.replace('geen-js','js');</script>
+</head>
+<body>
+  <a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+
+  <header class="kop">
+    <div class="kop__binnen">
+      <a class="kop__logo" href="/" aria-label="{{ site.naam }}, naar de homepagina">
+        <img src="/assets/img/logo-bsv-middelveen.jpg" alt="" width="833" height="679">
+      </a>
+      <button class="kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu">
+        <span class="kop__menuknop-open">{% icoon "menu" %} Menu</span>
+        <span class="kop__menuknop-dicht">{% icoon "x" %} Sluiten</span>
+      </button>
+      <nav id="hoofdmenu" class="menu" aria-label="Hoofdmenu">
+        <ul>
+          {% set menu = [
+            ["/agenda/", "Agenda"],
+            ["/nieuws/", "Nieuws"],
+            ["/over-ons/", "Over ons"],
+            ["/lid-worden/", "Lid worden"],
+            ["/contact/", "Contact"]
+          ] %}
+          {% for item in menu %}
+            <li><a href="{{ item[0] }}"{% if page.url.startsWith(item[0]) %} aria-current="page"{% endif %}>{{ item[1] }}</a></li>
+          {% endfor %}
+          <li><a class="menu__doneren" href="/doneren/"{% if page.url == "/doneren/" %} aria-current="page"{% endif %}>{% icoon "heart" %} Doneren</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud">
+    {{ content | safe }}
+  </main>
+
+  <footer class="voet">
+    {% include "skyline.svg" %}
+    <div class="voet__binnen">
+      <div class="voet__blok">
+        <p class="voet__naam">{{ site.volledigeNaam }}</p>
+        <p>{{ site.plaats }}, gemeente {{ site.gemeente }}</p>
+      </div>
+      <div class="voet__blok">
+        <p class="voet__kop">Contact</p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        {% if site.facebook %}<p><a href="{{ site.facebook }}" rel="noopener">Volg ons op Facebook</a></p>{% endif %}
+      </div>
+      <div class="voet__blok">
+        <p class="voet__kop">Met dank aan</p>
+        <ul class="voet__lijst">
+          {% for d in dank %}<li>{{ d.naam }}{% if d.omschrijving %} ({{ d.omschrijving }}){% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="voet__blok">
+        <ul class="voet__lijst">
+          <li><a href="/doneren/">Doneren</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
