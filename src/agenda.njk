@@ -6,7 +6,7 @@ omschrijving: Activiteiten van BSV Middelveen in Zuidwolde, voor buurtbewoners e
 ---
 <div class="pagina">
   <h1>Agenda</h1>
-  <p class="inleiding">Dit is de voorlopige agenda. Data kunnen nog veranderen; wijzigingen zetten we hier en op Facebook. Sommige activiteiten zijn alleen voor leden.</p>
+  <p class="inleiding">Dit is de voorlopige agenda. Data kunnen nog veranderen; wijzigingen zetten we hier en op {% if site.facebook %}<a href="{{ site.facebook }}" rel="noopener">Facebook</a>{% else %}Facebook{% endif %}. Sommige activiteiten zijn alleen voor leden.</p>
 
   {% set komende = agenda | komend %}
   {% set metAgendaKnop = true %}
