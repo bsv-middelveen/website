@@ -50,9 +50,6 @@ Hier komt de tekst van het bericht.
 - Geen cookies of trackers. Lettertypes (Jost, Caveat Brush) staan lokaal in `src/assets/fonts`. Iconen komen van [Lucide](https://lucide.dev) (ISC-licentie).
 - Lokaal bekijken: `npm install` en daarna `npm start`.
 
-### Live zetten op bsvmiddelveen.nl
+### Domein
 
-1. In de repo: Settings → Pages → Custom domain: `bsvmiddelveen.nl`
-2. In de workflow `PATH_PREFIX` veranderen in `/`
-3. DNS bij Plus Automatisering (Cloudflare): het A-record voor `bsvmiddelveen.nl` vervangen door de vier GitHub-adressen (185.199.108.153 t/m 185.199.111.153) en `www` als CNAME naar `bsv-middelveen.github.io`, allemaal "DNS only". Records voor mail niet aanraken.
-4. Na een uur: Enforce HTTPS aanzetten.
+De site staat op https://bsvmiddelveen.nl (ingesteld onder Settings → Pages → Custom domain). De DNS staat bij Plus Automatisering in Cloudflare: vier A-records voor `bsvmiddelveen.nl` naar GitHub (185.199.108.153 t/m 185.199.111.153), `www` als CNAME naar `bsv-middelveen.github.io`, allemaal "DNS only". Het TXT-record `_github-pages-challenge-bsv-middelveen` moet blijven staan. Records voor mail niet aanraken.
