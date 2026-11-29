@@ -1,0 +1,23 @@
+{
+  "name": "bsv-middelveen-website",
+  "version": "1.0.0",
+  "description": "Website van BSV Middelveen in Zuidwolde",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bsv-middelveen/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bsv-middelveen/website/issues"
+  },
+  "homepage": "https://github.com/bsv-middelveen/website#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.5.0"
+  },
+  "private": true,
+  "type": "module"
+}

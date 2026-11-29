@@ -1,0 +1,4 @@
+{
+  "layout": "bericht.njk",
+  "permalink": "/nieuws/{{ page.fileSlug }}/"
+}

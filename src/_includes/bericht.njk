@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<article class="pagina bericht">
+  <p class="bericht__datum"><time datetime="{{ page.date | isoDatum }}">{{ page.date | volledigeDatum }}</time></p>
+  <h1>{{ title }}</h1>
+  <div class="tekst">
+    {{ content | safe }}
+  </div>
+  <p class="noot"><a href="/nieuws/">Terug naar al het nieuws</a></p>
+</article>

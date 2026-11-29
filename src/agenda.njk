@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Agenda
+permalink: /agenda/
+omschrijving: Activiteiten van BSV Middelveen in Zuidwolde, voor buurtbewoners en leden.
+---
+<div class="pagina">
+  <h1>Agenda</h1>
+  <p class="inleiding">Dit is de voorlopige agenda. Data kunnen nog veranderen; wijzigingen zetten we hier en op Facebook. Sommige activiteiten zijn alleen voor leden.</p>
+
+  {% set komende = agenda | komend %}
+  {% set metAgendaKnop = true %}
+  {% if komende.length %}
+    <ol class="activiteiten activiteiten--groot">
+      {% for a in komende %}{% include "agenda-item.njk" %}{% endfor %}
+    </ol>
+  {% endif %}
+  <p class="leeg"{% if komende.length %} hidden{% endif %}>Er staan op dit moment geen activiteiten in de agenda. Houd onze Facebook-pagina in de gaten.</p>
+
+  <p class="noot">Nog geen lid? <a href="/lid-worden/">Lees hoe je lid wordt</a> en doe ook mee aan de ledenactiviteiten.</p>
+</div>

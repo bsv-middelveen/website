@@ -1,0 +1,52 @@
+# Bouwt de website en zet hem live op GitHub Pages.
+# Draait bij elke wijziging op main, elke maandag (zodat voorbije activiteiten
+# uit de agenda verdwijnen) en handmatig via het tabblad Actions.
+
+name: Website publiceren
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Site bouwen
+        run: npm run build
+        env:
+          # Zolang de site op bsv-middelveen.github.io/website staat.
+          # Bij het overstappen naar bsvmiddelveen.nl wordt dit "/".
+          PATH_PREFIX: /website/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publiceren:
+    needs: bouwen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

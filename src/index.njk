@@ -1,0 +1,62 @@
+---
+layout: base.njk
+---
+<section class="held">
+  <div class="held__tekst">
+    <h1>Spelen, ontmoeten en samen dingen doen in Middelveen</h1>
+    <p class="inleiding">{{ site.naam }} is de buurt- en speeltuinvereniging van de wijk Middelveen in {{ site.plaats }}. We zorgen samen voor de speeltuin en organiseren het hele jaar door activiteiten voor jong en oud.</p>
+    <div class="knoppen">
+      <a class="knop" href="/agenda/">Bekijk de agenda</a>
+      <a class="knop knop--rustig" href="/lid-worden/">Word lid</a>
+    </div>
+  </div>
+  <div class="held__beeld">
+    <img src="/assets/img/logo-bsv-middelveen.jpg" alt="Logo van BSV Middelveen: een rood-wit gestreepte vuurtoren met een wip en een schommel" width="833" height="679">
+  </div>
+</section>
+
+{% set komende = agenda | komend %}
+<section class="blok blok--agenda" aria-labelledby="kop-agenda">
+  <div class="blok__kop">
+    <h2 id="kop-agenda">Binnenkort</h2>
+    <a href="/agenda/">Hele agenda</a>
+  </div>
+  {% if komende.length %}
+    <ol class="activiteiten" data-max="3">
+      {% for a in komende %}{% include "agenda-item.njk" %}{% endfor %}
+    </ol>
+  {% endif %}
+  <p class="leeg"{% if komende.length %} hidden{% endif %}>Er staan op dit moment geen activiteiten in de agenda. Houd onze Facebook-pagina in de gaten.</p>
+</section>
+
+{% set berichten = collections.nieuws | eerste(2) %}
+{% if berichten.length %}
+<section class="blok" aria-labelledby="kop-nieuws">
+  <div class="blok__kop">
+    <h2 id="kop-nieuws">Nieuws</h2>
+    <a href="/nieuws/">Al het nieuws</a>
+  </div>
+  <div class="berichten">
+    {% for b in berichten %}
+      <article class="bericht-kort">
+        <p class="bericht-kort__datum"><time datetime="{{ b.date | isoDatum }}">{{ b.date | volledigeDatum }}</time></p>
+        <h3><a href="{{ b.url }}">{{ b.data.title }}</a></h3>
+        <p>{{ b.data.samenvatting }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="blok blok--duo">
+  <div class="vlak vlak--donker">
+    <h2>Lid worden</h2>
+    <p>Als lid steun je de speeltuin en doe je mee aan de ledenactiviteiten, zoals paaseieren zoeken, het uitje naar het pretpark en de spooktocht.</p>
+    <a class="knop knop--licht" href="/lid-worden/">Zo word je lid</a>
+  </div>
+  <div class="vlak">
+    <h2>Steun de speeltuin</h2>
+    <p>Met een eenmalige gift help je ons de speeltuin mooi en veilig te houden. Elk bedrag is welkom.</p>
+    <a class="knop knop--rustig" href="/doneren/">Doneren</a>
+  </div>
+</section>

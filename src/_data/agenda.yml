@@ -1,0 +1,43 @@
+# Agenda van activiteiten
+#
+# Zo voeg je een activiteit toe: kopieer een blok hieronder en pas het aan.
+#   datum:    jaar-maand-dag, bijvoorbeeld 2027-03-29
+#   titel:    naam van de activiteit
+#   extra:    (optioneel) korte toelichting
+#   voor:     iedereen  of  leden
+#   tijd:     (optioneel) bijvoorbeeld "14:00 - 16:00"
+#   icoon:    wine, handshake, egg, ferris-wheel, users, ghost, party-popper of calendar
+#
+# Activiteiten die geweest zijn verdwijnen vanzelf van de site.
+# Let op: de inspringing (spaties vooraan) moet gelijk blijven.
+
+- datum: 2027-01-09
+  titel: Nieuwjaarsborrel
+  voor: iedereen
+  icoon: wine
+
+- datum: 2027-03-20
+  titel: NL-doet
+  voor: iedereen
+  icoon: handshake
+
+- datum: 2027-03-29
+  titel: Paaseieren zoeken
+  voor: leden
+  icoon: egg
+
+- datum: 2027-06-12
+  titel: Uitje pretpark
+  voor: leden
+  icoon: ferris-wheel
+
+- datum: 2027-09-18
+  titel: Burendag
+  voor: iedereen
+  icoon: users
+
+- datum: 2027-10-29
+  titel: Pannenkoeken eten
+  extra: Met aansluitend een spooktocht
+  voor: leden
+  icoon: ghost

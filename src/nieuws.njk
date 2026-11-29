@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Nieuws
+permalink: /nieuws/
+---
+<div class="pagina">
+  <h1>Nieuws</h1>
+  {% if site.facebook %}
+    <p class="inleiding">Kort nieuws en foto's delen we op <a href="{{ site.facebook }}" rel="noopener">onze Facebook-pagina</a>.</p>
+  {% endif %}
+  <div class="berichten berichten--lijst">
+    {% for b in collections.nieuws %}
+      <article class="bericht-kort">
+        <p class="bericht-kort__datum"><time datetime="{{ b.date | isoDatum }}">{{ b.date | volledigeDatum }}</time></p>
+        <h2><a href="{{ b.url }}">{{ b.data.title }}</a></h2>
+        <p>{{ b.data.samenvatting }}</p>
+      </article>
+    {% else %}
+      <p class="leeg">Er is nog geen nieuws.</p>
+    {% endfor %}
+  </div>
+</div>
