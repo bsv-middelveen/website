@@ -22,7 +22,6 @@
   --rand: clamp(1rem, 4vw, 2rem);
   --ronding: 1rem;
 
-  --streep: repeating-linear-gradient(-55deg, var(--rood) 0 14px, var(--grijs) 14px 28px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -62,7 +61,7 @@ a:hover { color: var(--rood-tekst); }
 
 /* Kop */
 
-.kop { background: var(--wit); border-bottom: 8px solid transparent; border-image: var(--streep) 8; }
+.kop { background: var(--wit); border-bottom: 4px solid var(--marine); }
 .kop__binnen {
   max-width: var(--breedte); margin: 0 auto; padding: 0.75rem var(--rand);
   display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
