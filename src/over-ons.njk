@@ -21,6 +21,14 @@ permalink: /over-ons/
   <h2>Activiteitencommissie</h2>
   <p>De activiteitencommissie organiseert de activiteiten uit de <a href="/agenda/">agenda</a>. Wie er in de commissie zitten, zetten we hier binnenkort neer.</p>
 
+  <h2>Met dank aan</h2>
+  <p>Deze partijen steunen BSV Middelveen. Daar zijn we ze dankbaar voor.</p>
+  <ul class="tekst-lijst">
+    {% for d in dank %}
+      <li>{% if d.link %}<a href="{{ d.link }}" rel="noopener">{{ d.naam }}</a>{% else %}{{ d.naam }}{% endif %}{% if d.omschrijving %} via {{ d.omschrijving }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+
   <h2>Contact met het bestuur</h2>
   <p>Mail ons op <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
 </div>
