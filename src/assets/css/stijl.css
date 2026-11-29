@@ -257,6 +257,9 @@ main { display: block; }
 .skyline .raam { fill: var(--wit); }
 .skyline .toren-wit { fill: var(--grijs); }
 .skyline .toren-rood { fill: var(--rood); }
+.skyline .glijvlak { fill: var(--rood); }
+.skyline .gevelrand { fill: none; stroke: var(--grijs); stroke-width: 3; stroke-linejoin: round; }
+.skyline .stijl { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .voet__binnen {
   background: var(--marine-diep);
   padding: 2rem max(var(--rand), calc((100% - var(--breedte)) / 2 + var(--rand))) 2.5rem;
