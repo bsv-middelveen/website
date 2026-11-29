@@ -33,9 +33,8 @@ jobs:
       - name: Site bouwen
         run: npm run build
         env:
-          # Zolang de site op bsv-middelveen.github.io/website staat.
-          # Bij het overstappen naar bsvmiddelveen.nl wordt dit "/".
-          PATH_PREFIX: /website/
+          # De site staat op het eigen domein bsvmiddelveen.nl
+          PATH_PREFIX: /
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
