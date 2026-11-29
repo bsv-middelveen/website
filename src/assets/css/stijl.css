@@ -256,6 +256,8 @@ main { display: block; }
 
 .voet { margin-top: 2rem; color: var(--wit); }
 .skyline { display: block; width: 100%; height: clamp(70px, 9vw, 120px); color: var(--marine-diep); margin-bottom: -1px; }
+/* Op hele brede schermen meegroeien in plaats van de bovenkant af te snijden */
+@media (min-width: 3266px) { .skyline { height: calc(100vw * 120 / 3266); } }
 .skyline .raam { fill: var(--wit); }
 .skyline .toren-wit { fill: var(--grijs); }
 .skyline .toren-rood { fill: var(--rood); }
