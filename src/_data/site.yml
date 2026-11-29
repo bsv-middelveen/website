@@ -14,6 +14,12 @@ facebook: ""
 # Adres van de speeltuin (straat en huisnummer). Leeg = alleen de kaart.
 adres: ""
 
+# Lidmaatschap
+contributie:
+  bedrag: "€ 22,50"
+  per: per jaar per huishouden
+  inning: De contributie wordt elk jaar rond april of mei via automatische incasso geïnd.
+
 # Locatie van de speeltuin op de kaart
 locatie:
   lat: 52.665940673438854
