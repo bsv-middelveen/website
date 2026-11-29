@@ -19,8 +19,10 @@ locatie:
   lat: 52.665940673438854
   lon: 6.425387957641575
 
-# Betaallink voor donaties (Tikkie, Rabobank betaalverzoek of iets anders)
-doneerlink: ""
+# Betaallink voor donaties: Rabo Betaalverzoek, herbruikbaar, open bedrag.
+# Aangemaakt op 29 november 2026. Een herbruikbaar betaalverzoek werkt maximaal
+# 2 jaar: vóór 29 november 2028 een nieuwe aanmaken en hier vervangen.
+doneerlink: "https://betaalverzoek.rabobank.nl/betaalverzoek/?id=uCMLHXl7SVCHSEoP9unfMA"
 
 # Website-adres als de site live staat op het eigen domein
 url: https://bsvmiddelveen.nl
